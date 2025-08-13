@@ -1,0 +1,474 @@
+-- Banner de Notificación Premium - Versión Mejorada
+-- Diseño moderno con efectos visuales avanzados
+
+función local createPremiumNotificationBanner()
+ Éxito local, TweenService = pcall(función()
+ devuelve el juego:GetService("TweenService")
+ fin)
+    
+ Si no hay éxito entonces
+ print("❌ Error: TweenService no disponible")
+ retorno
+ fin
+    
+ Jugadores locales = juego:GetService("Jugadores")
+ Jugador local = Jugadores.LocalPlayer
+ jugador localGui = jugador:WaitForChild("JugadorGui")
+    
+ -- Función para crear banner mejorado
+ función local createEnhancedBanner(texto, icono, retroceso)
+ tarea.esperar(retraso o 0)
+        
+ -- Crear pantallaGui
+ gui local = Instance.new("ScreenGui")
+ gui.Name = "PremiumBanner_" .. tostring(math.random(10000, 99999))
+ gui.ResetOnSpawn = falso
+ gui.ZIndexBehavior = Enum.ZIndexBehavior.Hermano
+        
+ -- GUI del protector
+ pcall(función()
+ si syn y syn.protect_gui entonces
+ syn.protect_gui(gui)
+ De lo contrario, si gethui entonces
+ gui.Parent = gethui()
+ retorno
+ fin
+ fin)
+        
+ Si no es gui.Entretenimientos de los padres
+ gui.Parent = juego:GetService("CoreGui")
+ fin
+        
+ -- Marco principal con mejor enfermedad
+ marco principal local = Instance.new("Marco")
+ mainFrame.Name = "MainFrame"
+ mainFrame.Size = UDim2.new(0, 340, 0, 65) -- Más grande y elegante
+ mainFrame.Position = UDim2.new(0.5, -170, 0, -80)
+ mainFrame.BackgroundColor3 = Color3.fromRGB(110, 231, 183) -- Verde pastel premium
+ mainFrame.BorderSizePixel = 0
+ mainFrame.Parent = gui
+        
+ -- Esquinas redondeadas premium
+ esquina local = Instance.new("UICorner")
+ esquina.CornerRadius = UDim.new(0, 16)
+ esquina.Padre = mainFrame
+        
+ -- Gradiente sutil para profundidad
+ gradiente local = Instance.new("UIGradient")
+ gradiente.Color = SecuenciaDeColor.new({
+ ColorSequenceKeypoint.new(0, Color3.fromRGB(110, 231, 183)),
+ ColorSequenceKeypoint.new(1, Color3.fromRGB(134, 239, 172))
+ })
+ gradiente.Rotación = 135
+ gradiente.Padre = mainFrame
+        
+ -- Sombra premium con blur
+ local shadowFrame = Instance.new("Marco")
+ shadowFrame.Name = "Sombra"
+ shadowFrame.Size = UDim2.new(1, 12, 1, 12)
+ shadowFrame.Position = UDim2.new(0, -6, 0, 6)
+        shadowFrame.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+        shadowFrame.BackgroundTransparency = 0.8
+        shadowFrame.ZIndex = mainFrame.ZIndex - 1
+        shadowFrame.Parent = mainFrame
+        
+        local shadowCorner = Instance.new("UICorner")
+        shadowCorner.CornerRadius = UDim.new(0, 16)
+        shadowCorner.Parent = shadowFrame
+        
+        -- Efecto de brillo sutil
+        local shineFrame = Instance.new("Frame")
+        shineFrame.Name = "Shine"
+        shineFrame.Size = UDim2.new(1, -4, 1, -4)
+        shineFrame.Position = UDim2.new(0, 2, 0, 2)
+        shineFrame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+        shineFrame.BackgroundTransparency = 0.92
+        shineFrame.ZIndex = mainFrame.ZIndex + 1
+        shineFrame.Parent = mainFrame
+        
+        local shineCorner = Instance.new("UICorner")
+        shineCorner.CornerRadius = UDim.new(0, 14)
+        shineCorner.Parent = shineFrame
+        
+        local shineGradient = Instance.new("UIGradient")
+        shineGradient.Color = ColorSequence.new({
+            ColorSequenceKeypoint.new(0, Color3.fromRGB(255, 255, 255)),
+            ColorSequenceKeypoint.new(1, Color3.fromRGB(255, 255, 255))
+        })
+        shineGradient.Transparency = NumberSequence.new({
+            NumberSequenceKeypoint.new(0, 0.8),
+            NumberSequenceKeypoint.new(0.5, 0.95),
+            NumberSequenceKeypoint.new(1, 0.8)
+        })
+        shineGradient.Rotation = 45
+        shineGradient.Parent = shineFrame
+        
+        -- Contenedor para elementos
+        local contentFrame = Instance.new("Frame")
+        contentFrame.Size = UDim2.new(1, -24, 1, -12)
+        contentFrame.Position = UDim2.new(0, 12, 0, 6)
+        contentFrame.BackgroundTransparency = 1
+        contentFrame.Parent = mainFrame
+        
+        -- Círculo decorativo para el ícono
+        local iconCircle = Instance.new("Frame")
+        iconCircle.Size = UDim2.new(0, 45, 0, 45)
+        iconCircle.Position = UDim2.new(0, 8, 0.5, -22.5)
+        iconCircle.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+        iconCircle.BackgroundTransparency = 0.15
+        iconCircle.Parent = contentFrame
+        
+        local iconCircleCorner = Instance.new("UICorner")
+        iconCircleCorner.CornerRadius = UDim.new(0.5, 0)
+        iconCircleCorner.Parent = iconCircle
+        
+        -- Ícono mejorado
+        local iconLabel = Instance.new("TextLabel")
+        iconLabel.Size = UDim2.new(0, 35, 0, 35)
+        iconLabel.Position = UDim2.new(0.5, -17.5, 0.5, -17.5)
+        iconLabel.BackgroundTransparency = 1
+        iconLabel.Text = icon or "✓"
+        iconLabel.TextColor3 = Color3.fromRGB(34, 197, 94)
+        iconLabel.TextScaled = true
+        iconLabel.Font = Enum.Font.GothamBold
+        iconLabel.TextStrokeTransparency = 0.9
+        iconLabel.TextStrokeColor3 = Color3.fromRGB(255, 255, 255)
+        iconLabel.Parent = iconCircle
+        
+        -- Texto principal mejorado
+        local textLabel = Instance.new("TextLabel")
+        textLabel.Size = UDim2.new(1, -70, 1, 0)
+        textLabel.Position = UDim2.new(0, 65, 0, 0)
+        textLabel.BackgroundTransparency = 1
+        textLabel.Text = text
+        textLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+        textLabel.TextScaled = true
+        textLabel.Font = Enum.Font.GothamMedium
+        textLabel.TextXAlignment = Enum.TextXAlignment.Left
+        textLabel.TextStrokeTransparency = 0.85
+        textLabel.TextStrokeColor3 = Color3.fromRGB(34, 197, 94)
+        textLabel.Parent = contentFrame
+        
+        -- Animaciones premium
+        local function animateEntrance()
+            -- Efectos iniciales
+            mainFrame.Size = UDim2.new(0, 0, 0, 65)
+            mainFrame.Position = UDim2.new(0.5, 0, 0, -80)
+            iconCircle.Size = UDim2.new(0, 0, 0, 0)
+            textLabel.TextTransparency = 1
+            shineFrame.BackgroundTransparency = 1
+            
+            -- Animación de expansión
+            local expandTween = TweenService:Create(
+                mainFrame,
+                TweenInfo.new(0.6, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
+                {
+                    Size = UDim2.new(0, 340, 0, 65),
+                    Position = UDim2.new(0.5, -170, 0, 25)
+                }
+            )
+            
+            -- Animación del círculo del ícono
+            local iconCircleTween = TweenService:Create(
+                iconCircle,
+                TweenInfo.new(0.4, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, 0.3),
+                {Size = UDim2.new(0, 45, 0, 45)}
+            )
+            
+            -- Animación del texto
+            local textTween = TweenService:Create(
+                textLabel,
+                TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, false, 0.5),
+                {TextTransparency = 0}
+            )
+            
+            -- Efecto de brillo
+            local shineTween = TweenService:Create(
+                shineFrame,
+                TweenInfo.new(0.8, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, 0, false, 0.4),
+                {BackgroundTransparency = 0.92}
+            )
+            
+            -- Ejecutar animaciones
+            expandTween:Play()
+            iconCircleTween:Play()
+            textTween:Play()
+            shineTween:Play()
+            
+            -- Pequeña animación de pulso en el ícono
+            iconCircleTween.Completed:Connect(function()
+                local pulseTween = TweenService:Create(
+                    iconLabel,
+                    TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 1, true),
+                    {Size = UDim2.new(0, 40, 0, 40)}
+                )
+                pulseTween:Play()
+            end)
+        end
+        
+        local function animateExit()
+            task.wait(3) -- Esperar más tiempo para apreciar el diseño
+            
+            -- Animación de salida suave
+            local exitTween = TweenService:Create(
+                mainFrame,
+                TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+                {
+                    Position = UDim2.new(0.5, -170, 0, -80),
+                    BackgroundTransparency = 1
+                }
+            )
+            
+            local shadowExitTween = TweenService:Create(
+                shadowFrame,
+                TweenInfo.new(0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+                {BackgroundTransparency = 1}
+            )
+            
+            local textExitTween = TweenService:Create(
+                textLabel,
+                TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+                {TextTransparency = 1}
+            )
+            
+            local iconExitTween = TweenService:Create(
+                iconLabel,
+                TweenInfo.new(0.4, Enum.EasingStyle.Quad, Enum.EasingDirection.In),
+                {TextTransparency = 1}
+            )
+            
+            exitTween:Play()
+            shadowExitTween:Play()
+            textExitTween:Play()
+            iconExitTween:Play()
+            
+            exitTween.Completed:Connect(function()
+                gui:Destroy()
+            end)
+        end
+        
+        -- Iniciar animaciones
+        task.spawn(animateEntrance)
+        task.spawn(animateExit)
+    end
+    
+    -- Ejecutar secuencia mejorada
+    task.spawn(function()
+        createEnhancedBanner("Code executed!", "🌐", 0)
+        createEnhancedBanner("Hecho por Arti_Fox2023", "🍷", 4.5)
+    end)
+end
+-- Ejecutar
+local success, error = pcall(createPremiumNotificationBanner)
+
+if success then
+    print("✨ Banners premium ejecutados correctamente!")
+else
+    print("❌ Error: " .. tostring(error))
+end
+local ScreenGui = Instance.new("ScreenGui")
+local F = Instance.new("TextButton")
+local UICorner = Instance.new("UICorner")
+local UIAspectRatioConstraint = Instance.new("UIAspectRatioConstraint")
+local UITextSizeConstraint = Instance.new("UITextSizeConstraint")
+local C = Instance.new("TextButton")
+local UICorner_2 = Instance.new("UICorner")
+local UIAspectRatioConstraint_2 = Instance.new("UIAspectRatioConstraint")
+local UITextSizeConstraint_2 = Instance.new("UITextSizeConstraint")
+local Sprint = Instance.new("TextButton")
+local UICorner_3 = Instance.new("UICorner")
+local UIAspectRatioConstraint_3 = Instance.new("UIAspectRatioConstraint")
+local UITextSizeConstraint_3 = Instance.new("UITextSizeConstraint")
+local Console = Instance.new("TextButton")
+local UICorner_4 = Instance.new("UICorner")
+local UIAspectRatioConstraint_4 = Instance.new("UIAspectRatioConstraint")
+local UITextSizeConstraint_4 = Instance.new("UITextSizeConstraint")
+local HideShow = Instance.new("TextButton")
+local UICorner_5 = Instance.new("UICorner")
+local UIAspectRatioConstraint_5 = Instance.new("UIAspectRatioConstraint")
+local UITextSizeConstraint_5 = Instance.new("UITextSizeConstraint")
+
+--Properties:
+
+ScreenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+ScreenGui.ResetOnSpawn = false
+
+F.Name = "F"
+F.Parent = ScreenGui
+F.Active = false
+F.BackgroundColor3 = Color3.fromRGB(138, 138, 138)
+F.BackgroundTransparency = 0.500
+F.Position = UDim2.new(0.84203732, 0, 0.48365292, 0)
+F.Selectable = false
+F.Size = UDim2.new(0.0691562966, 0, 0.133689836, 0)
+F.Font = Enum.Font.SourceSans
+F.Text = "F"
+F.TextColor3 = Color3.fromRGB(255, 255, 255)
+F.TextScaled = true
+F.TextSize = 14.000
+F.TextWrapped = true
+
+UICorner.CornerRadius = UDim.new(0.150000006, 0)
+UICorner.Parent = F
+
+UIAspectRatioConstraint.Parent = F
+UIAspectRatioConstraint.AspectRatio = 1.000
+
+UITextSizeConstraint.Parent = F
+UITextSizeConstraint.MaxTextSize = 49
+
+C.Name = "C"
+C.Parent = ScreenGui
+C.Active = false
+C.BackgroundColor3 = Color3.fromRGB(138, 138, 138)
+C.BackgroundTransparency = 0.500
+C.Position = UDim2.new(0.75351727, 0, 0.638733149, 0)
+C.Selectable = false
+C.Size = UDim2.new(0.0691562966, 0, 0.133689836, 0)
+C.Font = Enum.Font.SourceSans
+C.Text = "C"
+C.TextColor3 = Color3.fromRGB(255, 255, 255)
+C.TextScaled = true
+C.TextSize = 14.000
+C.TextWrapped = true
+
+UICorner_2.CornerRadius = UDim.new(0.150000006, 0)
+UICorner_2.Parent = C
+
+UIAspectRatioConstraint_2.Parent = C
+UIAspectRatioConstraint_2.AspectRatio = 1.000
+
+UITextSizeConstraint_2.Parent = C
+UITextSizeConstraint_2.MaxTextSize = 49
+
+Sprint.Name = "Sprint"
+Sprint.Parent = ScreenGui
+Sprint.Active = false
+Sprint.BackgroundColor3 = Color3.fromRGB(138, 138, 138)
+Sprint.BackgroundTransparency = 0.500
+Sprint.Position = UDim2.new(0.172604382, 0, 0.542476475, 0)
+Sprint.Selectable = false
+Sprint.Size = UDim2.new(0.0691562966, 0, 0.133689836, 0)
+Sprint.Font = Enum.Font.SourceSans
+Sprint.Text = "Sprint"
+Sprint.TextColor3 = Color3.fromRGB(255, 255, 255)
+Sprint.TextScaled = true
+Sprint.TextSize = 14.000
+Sprint.TextWrapped = true
+
+UICorner_3.CornerRadius = UDim.new(0.150000006, 0)
+UICorner_3.Parent = Sprint
+
+UIAspectRatioConstraint_3.Parent = Sprint
+UIAspectRatioConstraint_3.AspectRatio = 1.000
+
+UITextSizeConstraint_3.Parent = Sprint
+UITextSizeConstraint_3.MaxTextSize = 22
+
+Console.Name = "Console"
+Console.Parent = ScreenGui
+Console.Active = false
+Console.BackgroundColor3 = Color3.fromRGB(138, 138, 138)
+Console.BackgroundTransparency = 0.500
+Console.Position = UDim2.new(0.869000018, 0, 0.0820000023, 0)
+Console.Selectable = false
+Console.Size = UDim2.new(0.0414937772, 0, 0.0802139044, 0)
+Console.Font = Enum.Font.SourceSans
+Console.Text = "CONSOLE"
+Console.TextColor3 = Color3.fromRGB(255, 255, 255)
+Console.TextScaled = true
+Console.TextSize = 14.000
+Console.TextWrapped = true
+
+UICorner_4.CornerRadius = UDim.new(0.150000006, 0)
+UICorner_4.Parent = Console
+
+UIAspectRatioConstraint_4.Parent = Console
+
+UITextSizeConstraint_4.Parent = Console
+UITextSizeConstraint_4.MaxTextSize = 8
+
+HideShow.Name = "HideShow"
+HideShow.Parent = ScreenGui
+HideShow.Active = false
+HideShow.BackgroundColor3 = Color3.fromRGB(138, 138, 138)
+HideShow.BackgroundTransparency = 0.500
+HideShow.Position = UDim2.new(0.916999996, 0, 0.0820000023, 0)
+HideShow.Selectable = false
+HideShow.Size = UDim2.new(0.0414937772, 0, 0.0802139044, 0)
+HideShow.ZIndex = 11
+HideShow.Font = Enum.Font.SourceSans
+HideShow.Text = "HIDE BUTTON"
+HideShow.TextColor3 = Color3.fromRGB(255, 255, 255)
+HideShow.TextScaled = true
+HideShow.TextSize = 14.000
+HideShow.TextWrapped = true
+
+UICorner_5.CornerRadius = UDim.new(0.150000006, 0)
+UICorner_5.Parent = HideShow
+
+UIAspectRatioConstraint_5.Parent = HideShow
+
+UITextSizeConstraint_5.Parent = HideShow
+UITextSizeConstraint_5.MaxTextSize = 19
+
+-- Scripts:
+
+local function IKJFSC_fake_script() -- F.Script 
+	local script = Instance.new('Script', F)
+
+	script.Parent.MouseButton1Click:Connect(function()
+		pcall(function() keypress(Enum.KeyCode[string.upper("F")]) end)
+	end)
+end
+coroutine.wrap(IKJFSC_fake_script)()
+local function TTZYCWP_fake_script() -- C.Script 
+	local script = Instance.new('Script', C)
+
+	script.Parent.MouseButton1Click:Connect(function()
+		pcall(function() keypress(Enum.KeyCode[string.upper("C")]) end)
+	end)
+end
+coroutine.wrap(TTZYCWP_fake_script)()
+función local UZHMT_fake_script() -- Sprint.Script 
+script local = Instance.new('Script', Sprint)
+
+script.Parent.MouseButton1Click:Connect(función()
+si game.Players.LocalPlayer.Character.Humanoid.WalkSpeed == 16 entonces
+juego.Jugadores.Jugador local.Personaje.Humanoide.Velocidad de camata = 24
+elseif game.Players.LocalPlayer.Character.Humanoid.WalkSpeed == 24 entonces
+juego.Jugadores.JugadorLocal.Personaje.Humanoide.VelocidadDeCaminata = 16
+fin
+fin)
+fin
+coroutine.wrap(UZHMT_fake_script)()
+función local HXGRRA_fake_script() -- Console.Script 
+script local = Instance.new('Script', Consola)
+
+script.Parent.MouseButton1Click:Connect(función()
+pcall(función() pulsación de tecla(Enum.KeyCode[string.upper("F9")]) fin)
+fin)
+fin
+coroutine.wrap(HXGRRA_fake_script)()
+función local ILHHCCK_fake_script() -- HideShow.Script 
+script local = Instance.new('Script', HideShow)
+
+script.Parent.MouseButton1Click:Connect(función()
+si script.Parent.Parent.HideShow.Text == "OCULTAR BOTÓN" entre
+script.Parent.Parent.Sprint.Visible = falso
+script.Parent.Parent.F.Visible = falso
+script.Parent.Parent.C.Visible = falso
+script.Parent.Parent.Console.Visible = falso
+script.Parent.Parent.HideShow.Text = "BOTÓN MOSTRAR"
+elseif script.Parent.Parent.HideShow.Text == "BOTÓN MOSTRAR" entonces
+script.Parent.Parent.Sprint.Visible = verdadero
+script.Parent.Parent.F.Visible = verdadero
+script.Parent.Parent.C.Visible = verdadero
+script.Parent.Parent.Console.Visible = verdadero
+script.Parent.Parent.HideShow.Text = "OCULTAR BOTÓN"
+fin
+fin)
+fin
+coroutine.wrap(ILHHCCK_fake_script)()
+

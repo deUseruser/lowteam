@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<cabeza>
+ <title>Lowteam</title>
+ <estilo>
+ cuerpo {
+ familia de fuentes: Arial, sans-serif;
+ ancho máximo: 800px;
+ margen: 50px automático;
+ relleno: 20px;
+ alta de línea: 1,6;
+ color de fondo: #f5f5f5;
+        }
+ .contenedor {
+ fondo: blanco;
+ relleno: 30px;
+ radio del borde: 10px;
+ caja-sombra: 0 2px 10px rgba(0,0,0,0.1);
+        }
+ </estilo>
+</cabeza>
+<cuerpo>
+ <div class="contenedor">
+ <h1>Bienvenido a Lowteam</h1>
+ <p>Este es tu espacio para publicar texto.</p>
+ <p>Puedes escribir aquí todo lo que queren...</p>
+ </div>
+</cuerpo>
+</html>
